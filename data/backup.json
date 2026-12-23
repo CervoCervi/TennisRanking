@@ -1,7 +1,50 @@
 {
  "config": {},
  "matches": [],
- "players": [],
+ "players": [
+  {
+   "at": 1798014544132,
+   "by": "Organizzatore",
+   "id": "c245fb50-134a-4ee5-990b-8b9c287b8fcd",
+   "name": "Daniele Cereda",
+   "seed": null
+  },
+  {
+   "at": 1798014572707,
+   "by": "Organizzatore",
+   "id": "af2493bf-7111-45ae-9c54-c08a341f1867",
+   "name": "Giulio Karl Barelli",
+   "seed": null
+  },
+  {
+   "at": 1798014606541,
+   "by": "Organizzatore",
+   "id": "ab86727a-6b17-45a5-8c2d-4dc461a85c35",
+   "name": "Emanuele Brambilla",
+   "seed": null
+  },
+  {
+   "at": 1798014620101,
+   "by": "Organizzatore",
+   "id": "2fb8521b-0257-4d8a-9e15-759cd652507a",
+   "name": "Roberto Borsa",
+   "seed": null
+  },
+  {
+   "at": 1798014628299,
+   "by": "Organizzatore",
+   "id": "2035a13c-f8ae-4464-acc1-fe7a77482695",
+   "name": "Alessandro Molino",
+   "seed": null
+  },
+  {
+   "at": 1798014642963,
+   "by": "Organizzatore",
+   "id": "e30c64ca-59e0-4b82-ba99-ef07e4aea86d",
+   "name": "Massimiliano Giani",
+   "seed": null
+  }
+ ],
  "tournaments": [],
- "salvato": "2026-12-23T08:26:30.083Z"
+ "salvato": "2026-12-23T17:27:19.426Z"
 }
