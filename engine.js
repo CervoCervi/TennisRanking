@@ -1,5 +1,6 @@
 // Motore del ranking: rilegge tutti i risultati in ordine di data e assegna i punti.
-const DEF={mode:'stagione',bestT:3,bestM:8,pairMax:2,lose:10,loseTight:20,cats:[1000,500,250],shares:[100,60,40,30,20,10],wins:[100,80,60,40,25]};
+if(typeof require!=='undefined'&&typeof outcome==='undefined')globalThis.outcome=require('./tornei.js').outcome;
+const DEF={mode:'stagione',bestT:3,bestM:8,pairMax:2,lose:10,cats:[1000,500,250],shares:[100,60,40,30,20,10],wins:[100,80,60,40,25]};
 const CATS=['Slam','Open','Challenger'],PLACE_FROM=[1,2,3,4,5,9],WIN_FROM=[1,2,4,6,11];
 const step=(from,v)=>{let k=0;from.forEach((f,i)=>{if(v>=f)k=i});return k};
 const autoCat=n=>n>=8?0:n>=5?1:2;
@@ -24,14 +25,15 @@ function replay(players,matches,tours,R){
   const ev=[...matches.map(m=>({...m,k:'M'})),...tours.map(t=>({...t,k:'T'}))].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.at||0)-(b.at||0));
   for(const e of ev){
     if(e.k==='T'){
-      const r=Object.entries(e.results||{}),cat=e.cat>=0?e.cat:autoCat(r.length),pts={};
+      const o=outcome(e),r=Object.entries(o.results),cat=e.cat>=0?e.cat:autoCat(o.players.length),pts={};
+      if(!o.award){info[e.id]={cat,pts,o,open:true};continue}   // torneo in corso: i punti arrivano alla fine
       for(const [p,pl] of r){pts[p]=Math.round(R.cats[cat]*R.shares[step(PLACE_FROM,pl)]/100);S.push({p,pts:pts[p],k:'T',d:e.date,e:e.id,pl})}
-      info[e.id]={cat,pts};
+      info[e.id]={cat,pts,o};
     }else{
       const key=[e.win,e.lose].sort().join('|')+quarter(e.date);pairs[key]=(pairs[key]||0)+1;
       if(pairs[key]>R.pairMax){info[e.id]={over:true,w:0,l:0};continue}
-      const r=table(e.date).rows.find(r=>r.id===e.lose),tight=(e.sets||[]).length===3;
-      const w=r?r.worth:R.wins[4],l=tight?R.loseTight:R.lose;
+      const r=table(e.date).rows.find(r=>r.id===e.lose);
+      const w=r?r.worth:R.wins[4],l=R.lose;
       info[e.id]={w,l,pos:r?r.ch:null};
       S.push({p:e.win,pts:w,k:'M',d:e.date,e:e.id,won:true},{p:e.lose,pts:l,k:'M',d:e.date,e:e.id,won:false});
     }

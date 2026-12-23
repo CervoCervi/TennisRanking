@@ -35,6 +35,14 @@ Servono un account GitHub e uno Supabase, entrambi gratuiti.
 
 Finché `config.json` è vuoto il sito funziona come dimostrazione, con dati di esempio.
 
+## Tornei
+
+Con **Registra torneo** si scelgono i partecipanti e il formato: eliminazione diretta (fino a 64 giocatori), gironi con fase finale, girone unico, oppure solo i piazzamenti finali. Il sito prepara abbinamenti e calendario, per sorteggio o con le teste di serie, e chiunque abbia un link può scrivere i risultati partita per partita, anche da più campi insieme. I punti arrivano da soli quando il torneo finisce, in base al piazzamento. La durata delle partite è libera e non cambia i punti.
+
+## Aggiornare un archivio già in uso
+
+Quando una nuova versione cambia `database/schema.sql`, l'organizzatore vede un avviso sul sito. Basta incollare di nuovo tutto il file nell'SQL Editor ed eseguirlo: giocatori, risultati e codici restano.
+
 ## Cosa è pubblico
 
 - Chiunque abbia l'indirizzo vede classifica, nomi e risultati, e la copia dei dati è in questo repository. Usa nomi o soprannomi, e chiedi prima ai tuoi amici.
@@ -66,6 +74,7 @@ Nessuna compilazione: si modificano i file e basta.
 | File | Cosa fa |
 | --- | --- |
 | `engine.js` | calcola punti e posizioni |
+| `tornei.js` | gironi, tabelloni e piazzamenti |
 | `store.js` | legge e scrive i dati |
 | `app.js`, `style.css` | interfaccia |
 | `database/schema.sql` | tabelle, controlli e permessi |
