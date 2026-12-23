@@ -1,0 +1,19 @@
+name: Copia dei dati
+on:
+  schedule:
+    - cron: "23 4,10,16,20 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/backup.mjs
+      - run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git -c user.name="copia-automatica" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Copia dei dati"
+          git pull --rebase
+          git push

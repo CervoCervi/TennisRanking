@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ranking tra amici</title>
+<meta name="description" content="La classifica di tennis del nostro gruppo: sfide, tornei e punti.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231f5cb8' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23e2fb52'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="note" hidden><div><span id="noteT"></span><button class="txt" id="noteB"></button></div></div>
+<header>
+  <nav aria-label="Sezioni"><a href="#classifica">Classifica</a><a href="#risultati">Risultati</a><a href="#giocatori">Giocatori</a><a href="#regole">Regole</a></nav>
+  <button class="txt" id="me" data-do="login" hidden></button>
+</header>
+<main id="main"><h1>Classifica</h1><p>Carico i risultati…</p></main>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<script src="engine.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
