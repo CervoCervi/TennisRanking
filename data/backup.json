@@ -45,6 +45,23 @@
    "seed": null
   }
  ],
- "tournaments": [],
- "salvato": "2026-12-23T17:27:19.426Z"
+ "tournaments": [
+  {
+   "at": 1798065283095,
+   "by": "Organizzatore",
+   "id": "a0cb712f-89e0-41eb-a1f0-5093062dc27c",
+   "cat": -1,
+   "date": "2026-12-23",
+   "name": "Six Grinch Cup",
+   "results": {
+    "2035a13c-f8ae-4464-acc1-fe7a77482695": 6,
+    "2fb8521b-0257-4d8a-9e15-759cd652507a": 1,
+    "ab86727a-6b17-45a5-8c2d-4dc461a85c35": 2,
+    "af2493bf-7111-45ae-9c54-c08a341f1867": 4,
+    "c245fb50-134a-4ee5-990b-8b9c287b8fcd": 5,
+    "e30c64ca-59e0-4b82-ba99-ef07e4aea86d": 3
+   }
+  }
+ ],
+ "salvato": "2026-12-24T00:30:26.934Z"
 }
